@@ -27,8 +27,6 @@ class Settings {
 		return array(
 			'delete_data_on_uninstall' => 0,
 			'allow_multiple'           => 0,
-			'github_user'              => '',
-			'github_repo'              => '',
 		);
 	}
 
@@ -86,31 +84,4 @@ class Settings {
 		return (int) self::get( 'allow_multiple' ) === 1;
 	}
 
-	/**
-	 * Compte GitHub effectif (réglage > filtre > constante).
-	 *
-	 * @return string
-	 */
-	public static function github_user() {
-		$user = (string) self::get( 'github_user' );
-		if ( '' === $user && defined( 'FLIBUP_GITHUB_USER' ) ) {
-			$user = FLIBUP_GITHUB_USER;
-		}
-		/** Filtre du compte GitHub. */
-		return (string) apply_filters( 'flibup_github_user', $user );
-	}
-
-	/**
-	 * Dépôt GitHub effectif.
-	 *
-	 * @return string
-	 */
-	public static function github_repo() {
-		$repo = (string) self::get( 'github_repo' );
-		if ( '' === $repo && defined( 'FLIBUP_GITHUB_REPO' ) ) {
-			$repo = FLIBUP_GITHUB_REPO;
-		}
-		/** Filtre du dépôt GitHub. */
-		return (string) apply_filters( 'flibup_github_repo', $repo );
-	}
 }

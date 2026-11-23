@@ -118,8 +118,6 @@ class Admin {
 		return array(
 			'delete_data_on_uninstall' => isset( $input['delete_data_on_uninstall'] ) ? 1 : 0,
 			'allow_multiple'           => isset( $input['allow_multiple'] ) ? 1 : 0,
-			'github_user'              => isset( $input['github_user'] ) ? sanitize_text_field( $input['github_user'] ) : '',
-			'github_repo'              => isset( $input['github_repo'] ) ? sanitize_text_field( $input['github_repo'] ) : '',
 		);
 	}
 
@@ -497,19 +495,6 @@ class Admin {
 								<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[delete_data_on_uninstall]" value="1" <?php checked( 1, (int) $settings['delete_data_on_uninstall'] ); ?> />
 								<?php esc_html_e( 'Si coché, toutes les pop-ups et réglages seront supprimés lors de la désinstallation du plugin. Décoché par défaut (les données sont conservées).', 'flib-up' ); ?>
 							</label>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Compte GitHub', 'flib-up' ); ?></th>
-						<td>
-							<input type="text" class="regular-text" name="<?php echo esc_attr( Settings::OPTION ); ?>[github_user]" value="<?php echo esc_attr( $settings['github_user'] ); ?>" placeholder="<?php echo esc_attr( defined( 'FLIBUP_GITHUB_USER' ) ? FLIBUP_GITHUB_USER : '' ); ?>" />
-							<p class="description"><?php esc_html_e( 'Laisser vide pour utiliser la valeur par défaut définie dans le code.', 'flib-up' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Dépôt GitHub', 'flib-up' ); ?></th>
-						<td>
-							<input type="text" class="regular-text" name="<?php echo esc_attr( Settings::OPTION ); ?>[github_repo]" value="<?php echo esc_attr( $settings['github_repo'] ); ?>" placeholder="<?php echo esc_attr( defined( 'FLIBUP_GITHUB_REPO' ) ? FLIBUP_GITHUB_REPO : '' ); ?>" />
 						</td>
 					</tr>
 				</table>

@@ -2,9 +2,9 @@
 
 /**
  * Plugin Name:       Flib'Up
- * Plugin URI:        https://github.com/ClementFlib/flibup_plugin
- * Description:       Création, configuration, programmation et affichage de fenêtres pop-up sur WordPress. Ciblage des pages, fréquence, programmation des dates, accessibilité et mise à jour depuis GitHub.
- * Version:           1.1.0
+ * Plugin URI:        https://github.com/Flibustiers/wp-flib-up
+ * Description:       Création, configuration, programmation et affichage de fenêtres pop-up sur WordPress. Ciblage des pages, fréquence, programmation des dates, accessibilité.
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            Les Flibustiers
@@ -13,7 +13,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       flib-up
  * Domain Path:       /languages
- * Update URI:        https://github.com/ClementFlib/flibup_plugin
+ * Update URI:        https://github.com/Flibustiers/wp-flib-up
  *
  * @package FlibUp
  */
@@ -31,25 +31,13 @@ if (! defined('ABSPATH')) {
  * ---------------------------------------------------------------------------
  */
 
-define('FLIBUP_VERSION', '1.1.0');
+define('FLIBUP_VERSION', '1.2.0');
 define('FLIBUP_FILE', __FILE__);
 define('FLIBUP_DIR', plugin_dir_path(__FILE__));
 define('FLIBUP_URL', plugin_dir_url(__FILE__));
 define('FLIBUP_BASENAME', plugin_basename(__FILE__));
 define('FLIBUP_POST_TYPE', 'flibup_popup');
 define('FLIBUP_META_PREFIX', '_flibup_');
-
-/*
- * Coordonnées GitHub par défaut pour la mise à jour.
- * Elles peuvent être surchargées via les constantes FLIBUP_GITHUB_USER /
- * FLIBUP_GITHUB_REPO (dans wp-config.php) ou via les filtres correspondants.
- */
-if (! defined('FLIBUP_GITHUB_USER')) {
-	define('FLIBUP_GITHUB_USER', 'ClementFlib');
-}
-if (! defined('FLIBUP_GITHUB_REPO')) {
-	define('FLIBUP_GITHUB_REPO', 'flibup_plugin');
-}
 
 /*
  * ---------------------------------------------------------------------------
@@ -94,6 +82,10 @@ spl_autoload_register(
 
 // Fichier d'aide (fonctions procédurales).
 require_once FLIBUP_DIR . 'includes/helpers.php';
+
+// Mises à jour Flibustiers (brique commune, source : Flibustiers/flib-extensions lib/wp/flib-update).
+// L'en-tête « Update URI » relie l'extension à son dépôt ; jeton : FLIB_GITHUB_TOKEN dans wp-config.php.
+require_once FLIBUP_DIR . 'flib-update/loader.php';
 
 /*
  * ---------------------------------------------------------------------------

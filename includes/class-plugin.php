@@ -60,16 +60,13 @@ final class Plugin {
 		$this->modules['post_type'] = new Post_Type();
 		$this->modules['post_type']->register_hooks();
 
-		// Mise à jour GitHub (uniquement en admin, pour ne pas ralentir le public).
+		// Administration (les mises à jour sont gérées par la brique commune flib-update/).
 		if ( is_admin() ) {
 			$this->modules['admin']   = new Admin\Admin();
 			$this->modules['admin']->register_hooks();
 
 			$this->modules['ajax']    = new Admin\Ajax();
 			$this->modules['ajax']->register_hooks();
-
-			$this->modules['updater'] = new Updater();
-			$this->modules['updater']->register_hooks();
 		}
 
 		// Rendu public.

@@ -11,7 +11,7 @@ Réponds et commente le code en français.
 - `admin/class-admin.php` — menu, assets admin et **sanitisation** (`Admin::sanitize_fields()`).
 - `admin/class-meta-boxes.php` — interface à onglets de configuration d'une pop-up.
 - `public/class-frontend.php` — collecte, shortcodes, rendu du balisage.
-- `includes/class-updater.php` — mise à jour depuis les releases GitHub.
+- `flib-update/` — brique commune de mise à jour (ne pas modifier ici).
 
 L'autoloader déduit le fichier du nom de classe : `FlibUp\Admin\Admin` → `admin/class-admin.php`,
 `FlibUp\Frontend\Frontend` → `public/class-frontend.php`, tout le reste → `includes/`.
@@ -51,18 +51,17 @@ La version se met à jour à **quatre endroits** :
 3. `Stable tag:` dans `readme.txt`
 4. Section `== Changelog ==` de `readme.txt`
 
-Puis :
+Puis committer et pousser sur `main` : `.github/workflows/build.yml` vérifie que les
+quatre numéros concordent, construit `flib-up.zip` (dossier racine `flib-up`) et crée
+automatiquement le tag `vX.Y.Z` et la release s'ils n'existent pas encore.
 
-```bash
-git tag vX.Y.Z && git push origin vX.Y.Z
-```
+## Mises à jour sur les sites
 
-Le tag `v*` déclenche `.github/workflows/build.yml`, qui construit `flib-up.zip`
-(dossier racine `flib-up`) et l'attache à la release.
-
-L'updater interne retire le `v` du `tag_name` et le compare à `FLIBUP_VERSION` :
-**les deux doivent correspondre**, sinon la mise à jour ne remonte pas dans l'admin du site.
-Il télécharge le premier asset `.zip` de la release, pas le zipball automatique.
+Brique commune des extensions Flibustiers, embarquée dans `flib-update/`
+(source : dépôt `Flibustiers/flib-extensions`, `lib/wp/flib-update` ; ne pas la modifier ici,
+la recopier avec `tools/sync-lib.sh`). L'en-tête `Update URI: https://github.com/Flibustiers/wp-flib-up`
+relie l'extension au dépôt ; le jeton `FLIB_GITHUB_TOKEN` (wp-config.php) donne accès au dépôt privé.
+La release doit contenir `flib-up.zip`.
 
 ## Vérifications avant commit
 

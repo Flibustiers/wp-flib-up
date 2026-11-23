@@ -4,11 +4,11 @@ Tags: popup, pop-up, modal, cta, marketing
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Création, configuration, programmation et affichage de fenêtres pop-up sur WordPress. Ciblage des pages, fréquence, programmation, accessibilité et mise à jour depuis GitHub.
+Création, configuration, programmation et affichage de fenêtres pop-up sur WordPress. Ciblage des pages, fréquence, programmation, accessibilité et mises à jour intégrées.
 
 == Description ==
 
@@ -25,7 +25,7 @@ Flib'Up permet de gérer plusieurs pop-ups indépendantes depuis l'administratio
 * Bouton de fermeture personnalisable, accessible au clavier.
 * Accessibilité : rôle dialog, aria-modal, piège de focus, restauration du focus, touche Échap, prise en compte de prefers-reduced-motion.
 * Gestion de plusieurs pop-ups : priorité et file d'attente.
-* Mise à jour depuis les releases GitHub.
+* Mises à jour intégrées depuis le dépôt privé de l'agence (brique commune flib-update, jeton FLIB_GITHUB_TOKEN dans wp-config.php).
 
 == Installation ==
 
@@ -66,6 +66,12 @@ Par défaut la pop-up est modale : le masque couvre la page entière et capte le
 Oui. L'onglet « Contenu » propose un sélecteur d'image (médiathèque ou URL externe) avec quatre emplacements : en-tête pleine largeur, au-dessus du titre, entre le titre et le texte, ou sous le texte. Vous pouvez également insérer des images directement dans l'éditeur de contenu.
 
 == Changelog ==
+
+= 1.2.0 =
+* Dépôt déplacé dans l'organisation : github.com/Flibustiers/wp-flib-up.
+* Mises à jour : remplacement de l'updater interne par la brique commune des extensions Flibustiers (flib-update), jeton FLIB_GITHUB_TOKEN de wp-config.php.
+* Retrait des réglages « Compte GitHub » / « Dépôt GitHub » et des constantes FLIBUP_GITHUB_USER / FLIBUP_GITHUB_REPO, devenus inutiles.
+* Release construite automatiquement à chaque nouvelle version poussée sur main.
 
 = 1.1.0 =
 * Ajout du choix de la position de la pop-up à l'écran (9 emplacements) avec marges réglables par rapport aux bords.
