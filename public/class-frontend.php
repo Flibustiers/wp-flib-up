@@ -7,6 +7,7 @@
 
 namespace FlibUp\Frontend;
 
+use FlibUp\Blocks;
 use FlibUp\Popup;
 use FlibUp\Settings;
 use FlibUp\Targeting;
@@ -35,6 +36,13 @@ class Frontend {
 	 * @var array<int,string>
 	 */
 	private $rendered_content = array();
+
+	/**
+	 * Pop-ups au format blocs : ID du titre repéré pour aria-labelledby.
+	 *
+	 * @var array<int,string>
+	 */
+	private $block_title_ids = array();
 
 	/**
 	 * Mode prévisualisation (ID de la pop-up) ou 0.
@@ -321,10 +329,50 @@ class Frontend {
 		$id = $popup->get_id();
 
 		if ( ! isset( $this->rendered_content[ $id ] ) ) {
-			$this->rendered_content[ $id ] = flibup_render_content( (string) $popup->get( 'content' ) );
+			if ( Blocks::is_block_popup( $id ) ) {
+				$html = flibup_render_block_content( (string) get_post_field( 'post_content', $id, 'raw' ) );
+				list( $html, $title_id ) = $this->label_first_heading( $html, 'flibup-title-' . $id );
+
+				$this->rendered_content[ $id ] = $html;
+				$this->block_title_ids[ $id ]  = $title_id;
+			} else {
+				$this->rendered_content[ $id ] = flibup_render_content( (string) $popup->get( 'content' ) );
+			}
 		}
 
 		return $this->rendered_content[ $id ];
+	}
+
+	/**
+	 * Repère le premier titre (h1 à h6) du contenu pour nommer la boîte de
+	 * dialogue (aria-labelledby), en lui donnant un identifiant si besoin.
+	 *
+	 * @param string $html       HTML rendu.
+	 * @param string $default_id Identifiant à poser si le titre n'en a pas.
+	 * @return array{0:string,1:string} HTML éventuellement modifié, ID du titre ('' si aucun).
+	 */
+	private function label_first_heading( $html, $default_id ) {
+		if ( '' === trim( $html ) || ! class_exists( '\WP_HTML_Tag_Processor' ) ) {
+			return array( $html, '' );
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag() ) {
+			if ( $tags->is_tag_closer() ) {
+				continue;
+			}
+			if ( ! in_array( $tags->get_tag(), array( 'H1', 'H2', 'H3', 'H4', 'H5', 'H6' ), true ) ) {
+				continue;
+			}
+			$existing = $tags->get_attribute( 'id' );
+			if ( is_string( $existing ) && '' !== trim( $existing ) ) {
+				return array( $html, $existing );
+			}
+			$tags->set_attribute( 'id', $default_id );
+			return array( $tags->get_updated_html(), $default_id );
+		}
+
+		return array( $html, '' );
 	}
 
 	/**
@@ -397,24 +445,38 @@ class Frontend {
 		$config            = $popup->to_frontend_config();
 		$config['preview'] = ( $this->preview_id === $id );
 
-		$visible_title = (string) $popup->get( 'visible_title' );
+		$is_blocks     = Blocks::is_block_popup( $id );
 		$content       = $this->get_rendered_content( $popup );
-		$button_text   = (string) $popup->get( 'button_text' );
-		$button_url    = (string) $popup->get( 'button_url' );
-		$button_target = ( '_blank' === $popup->get( 'button_target' ) ) ? '_blank' : '_self';
 
-		$image     = $popup->get_image();
-		$image_pos = (string) $popup->get( 'image_position' );
+		if ( $is_blocks ) {
+			// Format blocs : titre, image et bouton font partie du contenu.
+			$visible_title = '';
+			$button_text   = '';
+			$button_url    = '';
+			$image         = null;
+			$title_id      = isset( $this->block_title_ids[ $id ] ) ? $this->block_title_ids[ $id ] : '';
+		} else {
+			$visible_title = (string) $popup->get( 'visible_title' );
+			$button_text   = (string) $popup->get( 'button_text' );
+			$button_url    = (string) $popup->get( 'button_url' );
+			$image         = $popup->get_image();
+			$title_id      = 'flibup-title-' . $id;
+		}
+		$button_target = ( '_blank' === $popup->get( 'button_target' ) ) ? '_blank' : '_self';
+		$image_pos     = (string) $popup->get( 'image_position' );
 
 		$css_vars = $popup->css_vars();
+		if ( $is_blocks ) {
+			// Largeur et arrondi sont portés par le bloc Image lui-même.
+			unset( $css_vars['--flibup-image-width'], $css_vars['--flibup-image-radius'] );
+		}
 		$style    = '';
 		foreach ( $css_vars as $prop => $val ) {
 			$style .= $prop . ':' . $val . ';';
 		}
 
 		$dialog_id = 'flibup-dialog-' . $id;
-		$title_id  = 'flibup-title-' . $id;
-		$has_title = ( '' !== trim( $visible_title ) );
+		$has_title = $is_blocks ? ( '' !== $title_id ) : ( '' !== trim( $visible_title ) );
 		$is_modal  = ( (int) $popup->get( 'overlay_passthrough' ) !== 1 );
 
 		$overlay_classes = array(
@@ -431,9 +493,13 @@ class Frontend {
 		$dialog_classes = array(
 			'flibup-dialog',
 			'flibup-close-' . (string) $popup->get( 'close_position' ),
-			'flibup-img-' . ( $image ? $image_pos : 'none' ),
-			'flibup-img-align-' . (string) $popup->get( 'image_align' ),
 		);
+		if ( $is_blocks ) {
+			$dialog_classes[] = 'flibup-is-blocks';
+		} else {
+			$dialog_classes[] = 'flibup-img-' . ( $image ? $image_pos : 'none' );
+			$dialog_classes[] = 'flibup-img-align-' . (string) $popup->get( 'image_align' );
+		}
 
 		$json = wp_json_encode( $config );
 		?>
@@ -462,14 +528,14 @@ class Frontend {
 				$this->render_image( $popup, $image, 'above_title', $image_pos );
 				?>
 
-				<?php if ( $has_title ) : ?>
+				<?php if ( $has_title && ! $is_blocks ) : ?>
 					<h2 class="flibup-title" id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( $visible_title ); ?></h2>
 				<?php endif; ?>
 
 				<?php $this->render_image( $popup, $image, 'below_title', $image_pos ); ?>
 
 				<?php if ( '' !== trim( $content ) ) : ?>
-					<div class="flibup-content">
+					<div class="<?php echo esc_attr( $is_blocks ? 'flibup-content flibup-blocks' : 'flibup-content' ); ?>">
 						<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Contenu filtré à l'enregistrement puis rendu par flibup_render_content(). ?>
 					</div>
 				<?php endif; ?>

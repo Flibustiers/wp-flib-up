@@ -121,6 +121,41 @@ function flibup_render_content( $content ) {
 }
 
 /**
+ * Prépare le contenu d'une pop-up au format blocs (Gutenberg).
+ *
+ * Même logique que `the_content` pour un contenu en blocs, sans appliquer le
+ * filtre lui-même : rendu des blocs (qui déclarent alors leurs propres styles
+ * et scripts), typographie, shortcodes, attributs des images, émojis.
+ * Pas de wpautop : les blocs portent déjà leurs paragraphes.
+ *
+ * @param string $content post_content de la pop-up.
+ * @return string HTML prêt à afficher.
+ */
+function flibup_render_block_content( $content ) {
+	$content = (string) $content;
+
+	if ( '' === trim( $content ) ) {
+		return '';
+	}
+
+	/** Voir flibup_render_content(). */
+	$pre = apply_filters( 'flibup_pre_render_content', null, $content );
+	if ( null !== $pre ) {
+		return (string) $pre;
+	}
+
+	$content = do_blocks( $content );
+	$content = wptexturize( $content );
+	$content = shortcode_unautop( $content );
+	$content = do_shortcode( $content );
+	$content = wp_filter_content_tags( $content, 'flibup' );
+	$content = convert_smilies( $content );
+
+	/** Voir flibup_render_content(). */
+	return (string) apply_filters( 'flibup_render_content', $content );
+}
+
+/**
  * Valide une longueur CSS (nombre + unité autorisée) sans faire confiance
  * à une saisie brute. Renvoie une chaîne sûre ou la valeur par défaut.
  *

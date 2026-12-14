@@ -13,7 +13,18 @@
 		initIdSelectors();
 		initPositionGrid();
 		initImagePicker();
+		initResetBlocks();
 	} );
+
+	/* --- Reconversion depuis les anciens champs (format blocs) --- */
+	function initResetBlocks() {
+		$( document ).on( 'click', '.flibup-reset-blocks', function ( e ) {
+			var message = $( this ).data( 'confirm' );
+			if ( message && ! window.confirm( message ) ) {
+				e.preventDefault();
+			}
+		} );
+	}
 
 	/* --- Onglets --- */
 	function initTabs() {

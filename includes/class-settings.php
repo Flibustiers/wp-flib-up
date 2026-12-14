@@ -27,6 +27,7 @@ class Settings {
 		return array(
 			'delete_data_on_uninstall' => 0,
 			'allow_multiple'           => 0,
+			'editor_mode'              => 'blocks',
 		);
 	}
 

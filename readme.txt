@@ -1,10 +1,10 @@
 === Flib'Up ===
 Contributors: lesflibustiers
 Tags: popup, pop-up, modal, cta, marketing
-Requires at least: 6.0
+Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0-beta1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Création, configuration, programmation et affichage de fenêtres pop-up sur Wor
 
 Flib'Up permet de gérer plusieurs pop-ups indépendantes depuis l'administration WordPress :
 
-* Contenu riche (éditeur WYSIWYG natif), shortcodes interprétés, image facultative dans le corps et bouton d'action.
+* Contenu composé dans l'éditeur de blocs (Gutenberg) avec tous les blocs du site, shortcodes interprétés ; conversion automatique des pop-ups créées avant la 1.3 (titre, image, texte, bouton). Éditeur classique toujours disponible.
 * Dimensions, couleurs et mise en page entièrement configurables, responsive.
 * Ciblage : tout le site, page d'accueil, pages, articles, sélection précise, exclusions (recherche AJAX intégrée, sans dépendance externe).
 * Fréquence : à chaque chargement, une fois par session, une fois par visiteur, ou réaffichage après X jours, avec version de campagne pour forcer une réapparition.
@@ -66,6 +66,17 @@ Par défaut la pop-up est modale : le masque couvre la page entière et capte le
 Oui. L'onglet « Contenu » propose un sélecteur d'image (médiathèque ou URL externe) avec quatre emplacements : en-tête pleine largeur, au-dessus du titre, entre le titre et le texte, ou sous le texte. Vous pouvez également insérer des images directement dans l'éditeur de contenu.
 
 == Changelog ==
+
+= 1.3.0-beta1 =
+* Version de test (staging).
+* Contenu des pop-ups dans l'éditeur de blocs (Gutenberg) : tous les blocs du site, compositions, blocs du thème.
+* Conversion automatique d'une pop-up existante à sa première ouverture dans l'éditeur de blocs : image (4 emplacements, médiathèque ou URL, alt, lien, largeur, arrondi, alignement), titre, texte (bloc Classique, shortcodes conservés) et bouton (style « Flib'Up », nouvel onglet). Les anciens champs restent enregistrés ; lien « Reconvertir depuis les anciens champs ».
+* Tant qu'une pop-up n'est pas ouverte dans l'éditeur, son rendu public est inchangé.
+* Style de bloc « Flib'Up » pour le bouton, aux couleurs de l'onglet Affichage.
+* Le premier titre du contenu nomme la fenêtre (aria-labelledby).
+* Aperçu de la pop-up dans l'éditeur (largeur, fond, couleurs, espacement).
+* Réglage « Éditeur du contenu des pop-ups » : blocs ou classique. L'éditeur classique reste utilisé si l'éditeur de blocs est désactivé sur le site (Divi, Classic Editor).
+* WordPress 6.3 minimum.
 
 = 1.2.0 =
 * Dépôt déplacé dans l'organisation : github.com/Flibustiers/wp-flib-up.

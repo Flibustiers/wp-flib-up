@@ -68,10 +68,14 @@ class Post_Type {
 			'show_ui'             => true,
 			'show_in_menu'        => false, // Affiché sous notre propre menu.
 			'show_in_nav_menus'   => false,
-			'show_in_rest'        => false,
+			// L'API REST est requise par l'éditeur de blocs. Le type n'étant pas
+			// public, seuls les utilisateurs pouvant modifier une pop-up y ont accès.
+			'show_in_rest'        => true,
+			'rest_base'           => 'flibup-popups',
 			'hierarchical'        => false,
 			'menu_icon'           => 'dashicons-external',
-			'supports'            => array( 'title' ),
+			// Contenu composé dans l'éditeur de blocs (voir la classe Blocks).
+			'supports'            => array( 'title', 'editor', 'revisions' ),
 			'capability_type'     => 'post',
 			'map_meta_cap'        => true,
 		);

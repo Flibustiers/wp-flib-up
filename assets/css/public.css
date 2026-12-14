@@ -304,6 +304,119 @@
 	color: var(--flibup-btn-color, #fff);
 }
 
+/* --------------------------------------------------------------------------
+   Pop-ups au format blocs (éditeur de blocs, depuis 1.3.0).
+
+   Les blocs issus de la conversion reprennent les classes historiques
+   (flibup-title, flibup-media-*, flibup-actions). Les sélecteurs portent sur
+   la pop-up (.flibup-blocks) et sur la zone d'édition (.editor-styles-wrapper)
+   pour que l'aperçu dans l'éditeur soit fidèle, et sont renforcés pour passer
+   devant la bibliothèque de blocs et le theme.json.
+   -------------------------------------------------------------------------- */
+
+.flibup-blocks > :where(:first-child) {
+	margin-top: 0;
+}
+
+.flibup-blocks > :where(:last-child) {
+	margin-bottom: 0;
+}
+
+:is(.flibup-blocks, .editor-styles-wrapper) .wp-block-heading.flibup-title {
+	margin: 0 0 16px;
+	font-size: var(--flibup-title-size, 24px);
+	line-height: 1.25;
+	color: var(--flibup-title-color, #111);
+}
+
+/* Images converties : mêmes marges et alignements qu'en 1.2.x. */
+:is(.flibup-blocks, .editor-styles-wrapper) figure.flibup-media {
+	margin: 0 0 20px;
+	line-height: 0;
+}
+
+:is(.flibup-blocks, .editor-styles-wrapper) figure.flibup-media-below_content {
+	margin: 20px 0 0;
+}
+
+/* Sans largeur sur le bloc : taille naturelle (ancien réglage « auto »). */
+:is(.flibup-blocks, .editor-styles-wrapper) figure.flibup-media img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+}
+
+:is(.flibup-blocks, .editor-styles-wrapper) .flibup-media-align-center img {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+:is(.flibup-blocks, .editor-styles-wrapper) .flibup-media-align-right img {
+	margin-left: auto;
+	margin-right: 0;
+}
+
+:is(.flibup-blocks, .editor-styles-wrapper) .flibup-media-align-left img {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+/* En-tête pleine largeur : annule l'espacement interne de la pop-up. */
+:is(.flibup-blocks, .editor-styles-wrapper) figure.flibup-media-top {
+	margin: calc(var(--flibup-padding, 32px) * -1) calc(var(--flibup-padding, 32px) * -1) var(--flibup-padding, 32px);
+	overflow: hidden;
+	border-radius: var(--flibup-radius, 8px) var(--flibup-radius, 8px) 0 0;
+}
+
+:is(.flibup-blocks, .editor-styles-wrapper) figure.flibup-media-top img {
+	width: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+/* Groupe de boutons converti. */
+:is(.flibup-blocks, .editor-styles-wrapper) .wp-block-buttons.flibup-actions {
+	margin-top: 24px;
+}
+
+/* Style de bloc « Flib'Up » du bouton : couleurs de l'onglet Affichage. */
+.wp-block-button.is-style-flibup {
+	width: var(--flibup-btn-width, auto);
+	max-width: 100%;
+}
+
+.wp-block-button.is-style-flibup .wp-block-button__link {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--flibup-btn-padding, 12px 20px);
+	font-size: var(--flibup-btn-text-size, 16px);
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+	background: var(--flibup-btn-bg, #1a7d33);
+	color: var(--flibup-btn-color, #fff);
+	transition: background-color 0.15s ease;
+}
+
+.wp-block-button.is-style-flibup .wp-block-button__link:hover,
+.wp-block-button.is-style-flibup .wp-block-button__link:focus {
+	background: var(--flibup-btn-hover, #125b25);
+	color: var(--flibup-btn-color, #fff);
+}
+
+/* Les blocs pleine largeur restent dans la pop-up. */
+.flibup-blocks :is(.alignwide, .alignfull) {
+	width: auto;
+	max-width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+}
+
 /* --- Bouton de fermeture --- */
 .flibup-close {
 	position: absolute;
@@ -400,7 +513,8 @@ body.flibup-no-scroll {
 
 	.flibup-overlay,
 	.flibup-dialog,
-	.flibup-button {
+	.flibup-button,
+	.wp-block-button.is-style-flibup .wp-block-button__link {
 		transition: none !important;
 	}
 }

@@ -60,6 +60,10 @@ final class Plugin {
 		$this->modules['post_type'] = new Post_Type();
 		$this->modules['post_type']->register_hooks();
 
+		// Éditeur de blocs : conversion des pop-ups, style de bouton, rendu.
+		$this->modules['blocks'] = new Blocks();
+		$this->modules['blocks']->register_hooks();
+
 		// Administration (les mises à jour sont gérées par la brique commune flib-update/).
 		if ( is_admin() ) {
 			$this->modules['admin']   = new Admin\Admin();

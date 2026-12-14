@@ -1,0 +1,21 @@
+/**
+ * Flib'Up — zone d'édition de l'éditeur de blocs.
+ *
+ * Présente le contenu comme dans la pop-up : largeur, fond, couleurs,
+ * espacement interne et arrondi viennent des variables CSS de la pop-up
+ * (posées en inline sur .editor-styles-wrapper).
+ */
+
+.editor-styles-wrapper .is-root-container {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--flibup-width, 600px);
+	margin: 32px auto;
+	padding: var(--flibup-padding, 32px);
+	background: var(--flibup-bg, #fff);
+	color: var(--flibup-text-color, #333);
+	border-radius: var(--flibup-radius, 8px);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+	font-size: var(--flibup-content-size, 16px);
+	text-align: var(--flibup-text-align, left);
+}

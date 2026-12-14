@@ -7,6 +7,7 @@
 
 namespace FlibUp\Admin;
 
+use FlibUp\Blocks;
 use FlibUp\Popup;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -66,7 +67,7 @@ class Meta_Boxes {
 			</h2>
 
 			<?php
-			$this->tab_content( $v, $post->ID );
+			$this->tab_content( $v, $post );
 			$this->tab_display( $v );
 			$this->tab_targeting( $v );
 			$this->tab_trigger( $v, $post->ID );
@@ -136,11 +137,18 @@ class Meta_Boxes {
 	/**
 	 * Onglet Contenu.
 	 *
-	 * @param array $v       Valeurs.
-	 * @param int   $post_id ID du post.
+	 * @param array    $v    Valeurs.
+	 * @param \WP_Post $post Post en cours d'édition.
 	 * @return void
 	 */
-	private function tab_content( $v, $post_id ) {
+	private function tab_content( $v, $post ) {
+		$is_blocks = Blocks::is_block_popup( $post->ID )
+			|| ( function_exists( 'use_block_editor_for_post' ) && use_block_editor_for_post( $post ) );
+
+		if ( $is_blocks ) {
+			$this->tab_content_blocks( $post );
+			return;
+		}
 		?>
 		<div id="flibup-tab-content" class="flibup-tab flibup-tab-active">
 			<table class="form-table" role="presentation">
@@ -243,6 +251,37 @@ class Meta_Boxes {
 					</td>
 				</tr>
 			</table>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Onglet Contenu d'une pop-up au format blocs.
+	 *
+	 * @param \WP_Post $post Post en cours d'édition.
+	 * @return void
+	 */
+	private function tab_content_blocks( $post ) {
+		$popup = new Popup( $post->ID );
+		?>
+		<div id="flibup-tab-content" class="flibup-tab flibup-tab-active">
+			<input type="hidden" name="flibup_blocks" value="1" />
+			<p>
+				<?php esc_html_e( "Le titre, les images, le texte et les boutons de la pop-up se composent dans l'éditeur de blocs, au-dessus. Tous les blocs du site sont disponibles (colonnes, compositions, chiffres clés…).", 'flib-up' ); ?>
+			</p>
+			<ul class="flibup-blocks-tips">
+				<li><?php esc_html_e( 'Le premier titre du contenu sert de nom accessible à la fenêtre : commencez de préférence par un titre.', 'flib-up' ); ?></li>
+				<li><?php esc_html_e( "Pour un bouton aux couleurs réglées dans l'onglet « Affichage », choisissez le style « Flib'Up » dans les réglages du bloc Bouton.", 'flib-up' ); ?></li>
+				<li><?php esc_html_e( 'Les shortcodes restent interprétés (bloc Code court, ou bloc Classique).', 'flib-up' ); ?></li>
+			</ul>
+			<?php if ( Blocks::has_legacy_data( $popup ) ) : ?>
+				<p class="description">
+					<?php esc_html_e( "Cette pop-up a été créée avec une version précédente de Flib'Up et convertie automatiquement en blocs. Les anciens champs (titre, image, texte, bouton) sont conservés.", 'flib-up' ); ?>
+					<a href="<?php echo esc_url( Blocks::reset_url( $post->ID ) ); ?>" class="flibup-reset-blocks" data-confirm="<?php esc_attr_e( "Remplacer le contenu actuel par une nouvelle conversion des anciens champs ? Les modifications faites depuis dans l'éditeur de blocs seront perdues (elles restent dans les révisions).", 'flib-up' ); ?>">
+						<?php esc_html_e( 'Reconvertir depuis les anciens champs', 'flib-up' ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
 		</div>
 		<?php
 	}

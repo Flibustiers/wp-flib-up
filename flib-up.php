@@ -4,8 +4,8 @@
  * Plugin Name:       Flib'Up
  * Plugin URI:        https://github.com/Flibustiers/wp-flib-up
  * Description:       Création, configuration, programmation et affichage de fenêtres pop-up sur WordPress. Ciblage des pages, fréquence, programmation des dates, accessibilité.
- * Version:           1.2.0
- * Requires at least: 6.0
+ * Version:           1.3.0-beta1
+ * Requires at least: 6.3
  * Requires PHP:      8.1
  * Author:            Les Flibustiers
  * Author URI:        https://les-flibustiers.fr
@@ -31,7 +31,7 @@ if (! defined('ABSPATH')) {
  * ---------------------------------------------------------------------------
  */
 
-define('FLIBUP_VERSION', '1.2.0');
+define('FLIBUP_VERSION', '1.3.0-beta1');
 define('FLIBUP_FILE', __FILE__);
 define('FLIBUP_DIR', plugin_dir_path(__FILE__));
 define('FLIBUP_URL', plugin_dir_url(__FILE__));

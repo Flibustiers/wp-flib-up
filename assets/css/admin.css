@@ -258,3 +258,9 @@
 .flibup-hidden {
 	display: none !important;
 }
+
+/* Onglet Contenu d'une pop-up au format blocs. */
+.flibup-blocks-tips {
+	margin: 0 0 12px 1.5em;
+	list-style: disc;
+}

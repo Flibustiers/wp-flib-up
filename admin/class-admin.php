@@ -7,6 +7,7 @@
 
 namespace FlibUp\Admin;
 
+use FlibUp\Blocks;
 use FlibUp\Popup;
 use FlibUp\Settings;
 
@@ -118,6 +119,7 @@ class Admin {
 		return array(
 			'delete_data_on_uninstall' => isset( $input['delete_data_on_uninstall'] ) ? 1 : 0,
 			'allow_multiple'           => isset( $input['allow_multiple'] ) ? 1 : 0,
+			'editor_mode'              => ( isset( $input['editor_mode'] ) && 'classic' === $input['editor_mode'] ) ? 'classic' : 'blocks',
 		);
 	}
 
@@ -162,6 +164,16 @@ class Admin {
 		}
 
 		$clean = self::sanitize_fields( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce vérifié ci-dessus.
+
+		// Pop-up au format blocs : titre, image, texte et bouton sont dans le
+		// contenu. Les anciens champs, absents du formulaire, ne doivent pas être
+		// écrasés par des valeurs vides (ils servent de sauvegarde).
+		if ( ! empty( $_POST['flibup_blocks'] ) || Blocks::is_block_popup( $post_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce vérifié ci-dessus.
+			Blocks::mark_block_popup( $post_id );
+			foreach ( Blocks::legacy_keys() as $legacy_key ) {
+				unset( $clean[ $legacy_key ] );
+			}
+		}
 
 		$popup = new Popup( $post_id );
 		$popup->save( $clean );
@@ -486,6 +498,16 @@ class Admin {
 								<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[allow_multiple]" value="1" <?php checked( 1, (int) $settings['allow_multiple'] ); ?> />
 								<?php esc_html_e( 'Si coché, les pop-ups éligibles sont affichées en file d\'attente (une à la fois). Sinon, seule la pop-up de plus haute priorité s\'affiche.', 'flib-up' ); ?>
 							</label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Éditeur du contenu des pop-ups', 'flib-up' ); ?></th>
+						<td>
+							<select name="<?php echo esc_attr( Settings::OPTION ); ?>[editor_mode]">
+								<option value="blocks" <?php selected( 'blocks', $settings['editor_mode'] ); ?>><?php esc_html_e( 'Éditeur de blocs (Gutenberg)', 'flib-up' ); ?></option>
+								<option value="classic" <?php selected( 'classic', $settings['editor_mode'] ); ?>><?php esc_html_e( 'Éditeur classique (champs de la version 1.2)', 'flib-up' ); ?></option>
+							</select>
+							<p class="description"><?php esc_html_e( "Avec l'éditeur de blocs, une pop-up existante est convertie à sa première ouverture : titre, image, texte et bouton deviennent des blocs. Les anciens champs restent enregistrés. Si l'éditeur de blocs est désactivé sur le site (thème, extension), l'éditeur classique est utilisé.", 'flib-up' ); ?></p>
 						</td>
 					</tr>
 					<tr>

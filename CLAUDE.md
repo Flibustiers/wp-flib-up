@@ -11,10 +11,24 @@ Réponds et commente le code en français.
 - `admin/class-admin.php` — menu, assets admin et **sanitisation** (`Admin::sanitize_fields()`).
 - `admin/class-meta-boxes.php` — interface à onglets de configuration d'une pop-up.
 - `public/class-frontend.php` — collecte, shortcodes, rendu du balisage.
+- `includes/class-blocks.php` — éditeur de blocs : conversion des anciennes pop-ups, style de
+  bouton « Flib'Up », réglage blocs / classique, aperçu dans l'éditeur.
 - `flib-update/` — brique commune de mise à jour (ne pas modifier ici).
 
 L'autoloader déduit le fichier du nom de classe : `FlibUp\Admin\Admin` → `admin/class-admin.php`,
 `FlibUp\Frontend\Frontend` → `public/class-frontend.php`, tout le reste → `includes/`.
+
+## Deux formats de contenu (depuis 1.3.0)
+
+- **Format blocs** : le corps de la pop-up (titre, images, texte, boutons) est le `post_content`,
+  composé dans Gutenberg et rendu par `flibup_render_block_content()`. Méta interne `_flibup_blocks`.
+- **Format classique** (≤ 1.2.x, ou éditeur de blocs désactivé) : champs `visible_title`, `content`,
+  `image_*`, `button_*` de la méta-boîte, rendus par `Frontend::render_popup()`.
+- `Blocks::is_block_popup()` tranche : méta `_flibup_blocks` ou `post_content` non vide.
+- Une pop-up classique est convertie **à sa première ouverture dans l'éditeur de blocs**, jamais en
+  masse. Les anciens champs (`Blocks::legacy_keys()`) ne sont plus écrasés ensuite : ils servent de
+  sauvegarde. Le balisage généré par `Blocks::build_markup()` doit rester valide pour l'éditeur
+  (comparer avec la sortie `save` des blocs core si on le modifie).
 
 ## Règle absolue : ajouter un réglage
 
@@ -33,7 +47,7 @@ Selon l'usage, ajoute aussi la valeur à `Popup::css_vars()` (variable CSS inlin
 ## Conventions
 
 - Standards de code WordPress, **indentation par tabulations**.
-- PHP 8.1 minimum, WordPress 6.0 minimum.
+- PHP 8.1 minimum, WordPress 6.3 minimum.
 - Toutes les chaînes visibles sont traduisibles, domaine `flib-up`.
 - Échappement systématique en sortie (`esc_html`, `esc_attr`, `esc_url`) ; toute exception
   porte un commentaire `phpcs:ignore` justifié.
