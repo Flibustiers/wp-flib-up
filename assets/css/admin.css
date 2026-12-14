@@ -264,3 +264,110 @@
 	margin: 0 0 12px 1.5em;
 	list-style: disc;
 }
+
+/* --------------------------------------------------------------------------
+   Éditeur de blocs : réglages dans le panneau latéral « Réglages Flib'Up ».
+   La méta-boîte d'origine est masquée une fois le formulaire pris en charge
+   par le panneau (classe posée par editor-sidebar.js).
+   -------------------------------------------------------------------------- */
+
+body.flibup-has-sidebar #flibup_config {
+	display: none;
+}
+
+/* Zone des méta-boîtes sous l'éditeur : masquée si elle ne contient rien d'autre. */
+body.flibup-has-sidebar :is(.edit-post-layout__metaboxes, .edit-post-meta-boxes-main):not(:has(.postbox:not(#flibup_config):not(.hidden))) {
+	display: none;
+}
+
+/* Panneau un peu plus large que les 280 px par défaut. */
+:is(.interface-interface-skeleton__sidebar, .interface-complementary-area):has(.flibup-sidebar) {
+	width: 340px;
+}
+
+.flibup-sidebar {
+	padding: 0 16px 24px;
+}
+
+.flibup-sidebar .flibup-admin .flibup-topbar {
+	gap: 8px 12px;
+	padding-top: 16px;
+}
+
+/* Onglets en grille de deux colonnes. */
+.flibup-sidebar .flibup-tabs.nav-tab-wrapper {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px;
+	margin: 12px 0 4px;
+	padding: 0;
+	border-bottom: 0;
+}
+
+.flibup-sidebar .flibup-tabs .nav-tab {
+	float: none;
+	margin: 0;
+	padding: 6px 4px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	background: #f6f7f7;
+	color: #1e1e1e;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+	text-align: center;
+	white-space: normal;
+}
+
+.flibup-sidebar .flibup-tabs .nav-tab:hover {
+	background: #fff;
+}
+
+.flibup-sidebar .flibup-tabs .nav-tab-active,
+.flibup-sidebar .flibup-tabs .nav-tab-active:hover {
+	background: #fff;
+	border-color: #1e1e1e;
+	box-shadow: inset 0 0 0 1px #1e1e1e;
+}
+
+/* Champs empilés : libellé au-dessus, champ en dessous. */
+.flibup-sidebar .form-table,
+.flibup-sidebar .form-table tbody,
+.flibup-sidebar .form-table tr,
+.flibup-sidebar .form-table th,
+.flibup-sidebar .form-table td {
+	display: block;
+	width: auto;
+	padding: 0;
+}
+
+.flibup-sidebar .form-table {
+	margin-top: 0;
+}
+
+.flibup-sidebar .form-table th {
+	padding: 14px 0 4px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.flibup-sidebar .form-table td {
+	padding: 0 0 4px;
+}
+
+.flibup-sidebar :is(.regular-text, .large-text, textarea, .flibup-id-search) {
+	width: 100%;
+	max-width: 100%;
+}
+
+.flibup-sidebar select {
+	max-width: 100%;
+}
+
+.flibup-sidebar .flibup-id-selector {
+	max-width: none;
+}
+
+.flibup-sidebar .description {
+	font-size: 12px;
+}

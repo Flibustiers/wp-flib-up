@@ -76,6 +76,7 @@ class Blocks {
 			add_action( 'load-post.php', array( $this, 'on_load_edit_screen' ) );
 			add_action( 'load-post-new.php', array( $this, 'on_load_edit_screen' ) );
 			add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_canvas_assets' ) );
+			add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_sidebar' ) );
 			add_action( 'admin_post_' . self::RESET_ACTION, array( $this, 'handle_reset' ) );
 			add_action( 'admin_notices', array( $this, 'classic_notice' ) );
 		}
@@ -525,6 +526,29 @@ class Blocks {
 
 		wp_safe_redirect( get_edit_post_link( $post_id, 'url' ) );
 		exit;
+	}
+
+	/**
+	 * Panneau « Réglages Flib'Up » dans la barre latérale de l'éditeur.
+	 *
+	 * Il accueille le formulaire de la méta-boîte (voir editor-sidebar.js).
+	 *
+	 * @return void
+	 */
+	public function enqueue_editor_sidebar() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || FLIBUP_POST_TYPE !== $screen->post_type ) {
+			return;
+		}
+
+		wp_enqueue_script(
+			'flibup-editor-sidebar',
+			FLIBUP_URL . 'assets/js/editor-sidebar.js',
+			array( 'wp-plugins', 'wp-element', 'wp-data', 'wp-dom-ready', 'wp-i18n', 'wp-edit-post', 'wp-editor' ),
+			FLIBUP_VERSION,
+			true
+		);
+		wp_set_script_translations( 'flibup-editor-sidebar', 'flib-up', FLIBUP_DIR . 'languages' );
 	}
 
 	/**

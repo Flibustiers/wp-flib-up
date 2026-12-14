@@ -4,7 +4,7 @@ Tags: popup, pop-up, modal, cta, marketing
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.3.0-beta2
+Stable tag: 1.3.0-beta3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,10 @@ Par défaut la pop-up est modale : le masque couvre la page entière et capte le
 Oui. L'onglet « Contenu » propose un sélecteur d'image (médiathèque ou URL externe) avec quatre emplacements : en-tête pleine largeur, au-dessus du titre, entre le titre et le texte, ou sous le texte. Vous pouvez également insérer des images directement dans l'éditeur de contenu.
 
 == Changelog ==
+
+= 1.3.0-beta3 =
+* Version de test (staging).
+* Éditeur de blocs : les réglages de la pop-up passent dans un panneau « Réglages Flib'Up » de la barre latérale droite (icône dans la barre d'outils, ouvert au chargement). La méta-boîte sous l'éditeur disparaît. Enregistrement inchangé (bouton « Mettre à jour »).
 
 = 1.3.0-beta2 =
 * Version de test (staging).

@@ -2,6 +2,10 @@
 
 Détail complet dans `readme.txt` (section Changelog).
 
+## 1.3.0-beta3 — 14/12/2026 (test)
+
+- Réglages dans un panneau « Réglages Flib'Up » de la barre latérale droite de l'éditeur de blocs, à la place de la méta-boîte du bas.
+
 ## 1.3.0-beta2 — 14/12/2026 (test)
 
 - Aperçu en direct dans l'éditeur de blocs des réglages de l'onglet Affichage, sans enregistrer.

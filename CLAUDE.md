@@ -13,6 +13,9 @@ Réponds et commente le code en français.
 - `public/class-frontend.php` — collecte, shortcodes, rendu du balisage.
 - `includes/class-blocks.php` — éditeur de blocs : conversion des anciennes pop-ups, style de
   bouton « Flib'Up », réglage blocs / classique, aperçu dans l'éditeur.
+- `assets/js/editor-sidebar.js` — panneau « Réglages Flib'Up » (PluginSidebar, sans compilation) :
+  il accueille le formulaire de la méta-boîte, dont les champs restent rattachés au formulaire
+  d'origine par l'attribut HTML `form`. Tout nouveau réglage y apparaît donc sans rien ajouter.
 - `flib-update/` — brique commune de mise à jour (ne pas modifier ici).
 
 L'autoloader déduit le fichier du nom de classe : `FlibUp\Admin\Admin` → `admin/class-admin.php`,
@@ -83,6 +86,7 @@ La release doit contenir `flib-up.zip`.
 find . -name "*.php" -not -path "./.git/*" -exec php -l {} \;
 node --check assets/js/public.js
 node --check assets/js/admin.js
+node --check assets/js/editor-sidebar.js
 ```
 
 Et contrôler que chaque clé de `Popup::schema()` a bien une règle dans
