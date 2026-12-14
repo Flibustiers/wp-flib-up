@@ -4,7 +4,7 @@ Tags: popup, pop-up, modal, cta, marketing
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.3.0-beta1
+Stable tag: 1.3.0-beta2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,10 @@ Par défaut la pop-up est modale : le masque couvre la page entière et capte le
 Oui. L'onglet « Contenu » propose un sélecteur d'image (médiathèque ou URL externe) avec quatre emplacements : en-tête pleine largeur, au-dessus du titre, entre le titre et le texte, ou sous le texte. Vous pouvez également insérer des images directement dans l'éditeur de contenu.
 
 == Changelog ==
+
+= 1.3.0-beta2 =
+* Version de test (staging).
+* Aperçu en direct dans l'éditeur de blocs : les réglages de l'onglet Affichage (largeur, espacement, arrondi, alignement, tailles, couleurs, bouton) s'appliquent immédiatement, sans enregistrer.
 
 = 1.3.0-beta1 =
 * Version de test (staging).

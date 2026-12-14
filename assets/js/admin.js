@@ -14,7 +14,132 @@
 		initPositionGrid();
 		initImagePicker();
 		initResetBlocks();
+		initLivePreview();
 	} );
+
+	/* --- Aperçu en direct dans l'éditeur de blocs ---------------------------
+	 * Les réglages de l'onglet Affichage sont répercutés, sans enregistrer,
+	 * sur les variables CSS de la zone d'édition (.editor-styles-wrapper),
+	 * qu'elle soit dans l'iframe de l'éditeur ou dans la page.
+	 * ---------------------------------------------------------------------- */
+	function initLivePreview() {
+		if ( ! document.body.classList.contains( 'block-editor-page' ) || ! $( '.flibup-admin' ).length ) {
+			return;
+		}
+
+		// Variable CSS => [ champ, propriété CSS servant à valider la valeur ].
+		var fields = {
+			'--flibup-width': [ 'flibup_width', 'width' ],
+			'--flibup-padding': [ 'flibup_padding', 'padding' ],
+			'--flibup-radius': [ 'flibup_radius', 'border-radius' ],
+			'--flibup-text-align': [ 'flibup_text_align', 'text-align' ],
+			'--flibup-title-size': [ 'flibup_title_size', 'font-size' ],
+			'--flibup-content-size': [ 'flibup_content_size', 'font-size' ],
+			'--flibup-btn-text-size': [ 'flibup_button_text_size', 'font-size' ],
+			'--flibup-btn-width': [ 'flibup_button_width', 'width' ],
+			'--flibup-btn-padding': [ 'flibup_button_padding', 'padding' ],
+			'--flibup-bg': [ 'flibup_bg_color', 'color' ],
+			'--flibup-title-color': [ 'flibup_title_color', 'color' ],
+			'--flibup-text-color': [ 'flibup_text_color', 'color' ],
+			'--flibup-btn-bg': [ 'flibup_button_color', 'color' ],
+			'--flibup-btn-color': [ 'flibup_button_text_color', 'color' ],
+			'--flibup-btn-hover': [ 'flibup_button_hover_color', 'color' ]
+		};
+
+		// Couleurs en cours de choix (le champ n'est mis à jour qu'après coup).
+		var pendingColors = {};
+
+		function readField( name ) {
+			if ( Object.prototype.hasOwnProperty.call( pendingColors, name ) ) {
+				return pendingColors[ name ];
+			}
+			if ( 'flibup_width' === name ) {
+				var num = String( $( '[name="flibup_width_val"]' ).val() || '' ).trim();
+				return num ? num + ( $( '[name="flibup_width_unit"]' ).val() || 'px' ) : '';
+			}
+			return String( $( '[name="' + name + '"]' ).val() || '' ).trim();
+		}
+
+		function isValid( prop, value ) {
+			if ( '' === value ) {
+				return false;
+			}
+			if ( window.CSS && typeof window.CSS.supports === 'function' ) {
+				return window.CSS.supports( prop, value );
+			}
+			return true;
+		}
+
+		// Toutes les zones d'édition présentes (iframe de l'éditeur, ou page).
+		function wrappers() {
+			var list = Array.prototype.slice.call( document.querySelectorAll( '.editor-styles-wrapper' ) );
+			document.querySelectorAll( 'iframe[name="editor-canvas"]' ).forEach( function ( frame ) {
+				try {
+					var doc = frame.contentDocument;
+					if ( doc ) {
+						list = list.concat( Array.prototype.slice.call( doc.querySelectorAll( '.editor-styles-wrapper' ) ) );
+					}
+				} catch ( err ) {
+					// Iframe inaccessible : rien à faire.
+				}
+			} );
+			return list;
+		}
+
+		// Valeur invalide ou vide : on retire la surcharge, la valeur
+		// enregistrée s'applique de nouveau.
+		var touched = false;
+
+		function apply() {
+			touched = true;
+			var targets = wrappers();
+			$.each( fields, function ( cssVar, def ) {
+				var value = readField( def[ 0 ] );
+				targets.forEach( function ( el ) {
+					el.dataset.flibupLive = '1';
+					if ( isValid( def[ 1 ], value ) ) {
+						el.style.setProperty( cssVar, value );
+					} else {
+						el.style.removeProperty( cssVar );
+					}
+				} );
+			} );
+		}
+
+		$( '#flibup-tab-display' ).on( 'input change', 'input, select', apply );
+		$( '#flibup-tab-display' ).on( 'flibup:color', '.flibup-color', function ( e, color ) {
+			pendingColors[ this.name ] = color;
+			apply();
+			delete pendingColors[ this.name ];
+		} );
+
+		// L'iframe de l'éditeur peut être (re)créée : changement d'aperçu
+		// (ordinateur / tablette / mobile), mode code, etc. On ne réapplique
+		// que si un réglage a été modifié et qu'une zone d'édition l'ignore.
+		var timer = null;
+		new window.MutationObserver( function () {
+			if ( ! touched ) {
+				return;
+			}
+			window.clearTimeout( timer );
+			timer = window.setTimeout( function () {
+				document.querySelectorAll( 'iframe[name="editor-canvas"]' ).forEach( function ( frame ) {
+					if ( ! frame.dataset.flibupPreview ) {
+						frame.dataset.flibupPreview = '1';
+						frame.addEventListener( 'load', function () {
+							window.setTimeout( apply, 50 );
+						} );
+					}
+				} );
+				var stale = wrappers().some( function ( el ) {
+					return ! el.dataset.flibupLive;
+				} );
+				if ( stale ) {
+					apply();
+				}
+			}, 250 );
+		} ).observe( document.body, { childList: true, subtree: true } );
+	}
 
 	/* --- Reconversion depuis les anciens champs (format blocs) --- */
 	function initResetBlocks() {
@@ -44,7 +169,15 @@
 	/* --- Sélecteurs de couleur natifs --- */
 	function initColorPickers() {
 		if ( $.fn.wpColorPicker ) {
-			$( '.flibup-color' ).wpColorPicker();
+			$( '.flibup-color' ).wpColorPicker( {
+				// Signale la couleur en cours de choix (aperçu dans l'éditeur).
+				change: function ( e, ui ) {
+					$( this ).trigger( 'flibup:color', [ ui.color.toString() ] );
+				},
+				clear: function () {
+					$( this ).closest( '.wp-picker-container' ).find( '.flibup-color' ).trigger( 'flibup:color', [ '' ] );
+				}
+			} );
 		}
 	}
 

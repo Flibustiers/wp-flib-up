@@ -2,6 +2,10 @@
 
 Détail complet dans `readme.txt` (section Changelog).
 
+## 1.3.0-beta2 — 14/12/2026 (test)
+
+- Aperçu en direct dans l'éditeur de blocs des réglages de l'onglet Affichage, sans enregistrer.
+
 ## 1.3.0-beta1 — 14/12/2026 (test)
 
 - Contenu des pop-ups dans l'éditeur de blocs (Gutenberg).
