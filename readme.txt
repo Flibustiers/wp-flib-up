@@ -4,7 +4,7 @@ Tags: popup, pop-up, modal, cta, marketing
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.3.0-beta3
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,22 +67,14 @@ Oui. L'onglet « Contenu » propose un sélecteur d'image (médiathèque ou URL 
 
 == Changelog ==
 
-= 1.3.0-beta3 =
-* Version de test (staging).
-* Éditeur de blocs : les réglages de la pop-up passent dans un panneau « Réglages Flib'Up » de la barre latérale droite (icône dans la barre d'outils, ouvert au chargement). La méta-boîte sous l'éditeur disparaît. Enregistrement inchangé (bouton « Mettre à jour »).
-
-= 1.3.0-beta2 =
-* Version de test (staging).
-* Aperçu en direct dans l'éditeur de blocs : les réglages de l'onglet Affichage (largeur, espacement, arrondi, alignement, tailles, couleurs, bouton) s'appliquent immédiatement, sans enregistrer.
-
-= 1.3.0-beta1 =
-* Version de test (staging).
+= 1.3.0 =
 * Contenu des pop-ups dans l'éditeur de blocs (Gutenberg) : tous les blocs du site, compositions, blocs du thème.
 * Conversion automatique d'une pop-up existante à sa première ouverture dans l'éditeur de blocs : image (4 emplacements, médiathèque ou URL, alt, lien, largeur, arrondi, alignement), titre, texte (bloc Classique, shortcodes conservés) et bouton (style « Flib'Up », nouvel onglet). Les anciens champs restent enregistrés ; lien « Reconvertir depuis les anciens champs ».
 * Tant qu'une pop-up n'est pas ouverte dans l'éditeur, son rendu public est inchangé.
+* Réglages de la pop-up dans un panneau « Réglages Flib'Up » de la barre latérale droite de l'éditeur (à la place de la méta-boîte du bas). Enregistrement par le bouton « Mettre à jour ».
+* Aperçu de la pop-up dans l'éditeur (largeur, fond, couleurs, espacement, bouton), mis à jour en direct depuis l'onglet Affichage, sans enregistrer.
 * Style de bloc « Flib'Up » pour le bouton, aux couleurs de l'onglet Affichage.
 * Le premier titre du contenu nomme la fenêtre (aria-labelledby).
-* Aperçu de la pop-up dans l'éditeur (largeur, fond, couleurs, espacement).
 * Réglage « Éditeur du contenu des pop-ups » : blocs ou classique. L'éditeur classique reste utilisé si l'éditeur de blocs est désactivé sur le site (Divi, Classic Editor).
 * WordPress 6.3 minimum.
 

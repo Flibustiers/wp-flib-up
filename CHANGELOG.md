@@ -2,19 +2,12 @@
 
 Détail complet dans `readme.txt` (section Changelog).
 
-## 1.3.0-beta3 — 14/12/2026 (test)
+## 1.3.0 — 14/12/2026
 
-- Réglages dans un panneau « Réglages Flib'Up » de la barre latérale droite de l'éditeur de blocs, à la place de la méta-boîte du bas.
-
-## 1.3.0-beta2 — 14/12/2026 (test)
-
-- Aperçu en direct dans l'éditeur de blocs des réglages de l'onglet Affichage, sans enregistrer.
-
-## 1.3.0-beta1 — 14/12/2026 (test)
-
-- Contenu des pop-ups dans l'éditeur de blocs (Gutenberg).
-- Conversion automatique des pop-ups existantes à leur première ouverture dans l'éditeur : image, titre, texte (bloc Classique) et bouton (style de bloc « Flib'Up »), dans l'ordre d'origine. Anciens champs conservés, reconversion possible.
-- Rendu public inchangé pour les pop-ups non ouvertes.
+- Contenu des pop-ups dans l'éditeur de blocs (Gutenberg), avec tous les blocs du site.
+- Conversion automatique des pop-ups existantes à leur première ouverture dans l'éditeur : image, titre, texte (bloc Classique) et bouton (style de bloc « Flib'Up »), dans l'ordre d'origine. Anciens champs conservés, reconversion possible. Rendu public inchangé pour les pop-ups non ouvertes.
+- Réglages dans un panneau « Réglages Flib'Up » de la barre latérale droite de l'éditeur, à la place de la méta-boîte du bas.
+- Aperçu de la pop-up dans l'éditeur, mis à jour en direct depuis l'onglet Affichage.
 - Réglage « Éditeur du contenu des pop-ups » (blocs / classique).
 - WordPress 6.3 minimum.
 
